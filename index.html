@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SpamGuard — Email Spam Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">SpamGuard</span>
+        <span class="logo-badge">AI Powered</span>
+      </div>
+      <div class="header-meta">
+        <div class="stat-chip" id="modelBadge">
+          <span class="dot pulse"></span>
+          Model: Naive Bayes · Acc: 97.8%
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Hero ── -->
+    <section class="hero">
+      <div class="hero-tag">College Project · NLP + Machine Learning</div>
+      <h1 class="hero-title">Detect Spam.<br><em>Instantly.</em></h1>
+      <p class="hero-sub">Paste any email below and our trained classifier will analyse it using TF-IDF vectorisation and Naive Bayes probability.</p>
+    </section>
+
+    <!-- ── Main Card ── -->
+    <main class="main-card">
+
+      <!-- Input Section -->
+      <div class="input-section">
+        <div class="input-header">
+          <label class="input-label">📧 Email Content</label>
+          <div class="char-counter"><span id="charCount">0</span> chars</div>
+        </div>
+        <textarea id="emailInput"
+          placeholder="Paste the email body here…&#10;&#10;Example: CONGRATULATIONS! You've been selected as a winner! Click NOW to claim your FREE prize worth $1000!!!"
+          spellcheck="false"></textarea>
+        <div class="input-actions">
+          <button class="btn-secondary" id="clearBtn">✕ Clear</button>
+          <button class="btn-secondary" id="sampleSpam">Try Spam Sample</button>
+          <button class="btn-secondary" id="sampleHam">Try Ham Sample</button>
+          <button class="btn-primary" id="analyzeBtn">
+            <span class="btn-text">Analyse Email</span>
+            <span class="btn-loader" hidden>Analysing…</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Section (hidden until result) -->
+      <div class="result-section" id="resultSection" hidden>
+
+        <div class="verdict-banner" id="verdictBanner">
+          <div class="verdict-icon" id="verdictIcon"></div>
+          <div class="verdict-info">
+            <div class="verdict-label" id="verdictLabel"></div>
+            <div class="verdict-confidence" id="verdictConf"></div>
+          </div>
+        </div>
+
+        <!-- Probability Bars -->
+        <div class="prob-grid">
+          <div class="prob-card spam">
+            <div class="prob-label">🚫 SPAM Probability</div>
+            <div class="prob-bar-wrap">
+              <div class="prob-bar spam-bar" id="spamBar"></div>
+            </div>
+            <div class="prob-value" id="spamProb">0%</div>
+          </div>
+          <div class="prob-card ham">
+            <div class="prob-label">✅ HAM Probability</div>
+            <div class="prob-bar-wrap">
+              <div class="prob-bar ham-bar" id="hamBar"></div>
+            </div>
+            <div class="prob-value" id="hamProb">0%</div>
+          </div>
+        </div>
+
+        <!-- Feature Analysis -->
+        <div class="feature-grid" id="featureGrid"></div>
+
+        <!-- Reasons -->
+        <div class="reasons-box" id="reasonsBox">
+          <div class="reasons-title">🔍 Analysis Breakdown</div>
+          <ul class="reasons-list" id="reasonsList"></ul>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ── How It Works ── -->
+    <section class="how-section">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-title">Preprocessing</div>
+          <div class="step-desc">Text is lowercased, URLs and numbers are normalised, punctuation stripped.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-title">TF-IDF Vectorisation</div>
+          <div class="step-desc">Text converted to 10,000-feature numerical vectors using Term Frequency-Inverse Document Frequency.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-title">Naive Bayes</div>
+          <div class="step-desc">Multinomial Naive Bayes model applies Bayes' theorem to compute spam/ham posterior probabilities.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-title">Feature Analysis</div>
+          <div class="step-desc">Heuristic features like keyword density, URL presence, and caps ratio enrich the explanation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tech Stack ── -->
+    <section class="tech-section">
+      <h2 class="section-title">Tech Stack</h2>
+      <div class="tech-grid">
+        <div class="tech-pill">🐍 Python 3</div>
+        <div class="tech-pill">🌶 Flask</div>
+        <div class="tech-pill">🤖 scikit-learn</div>
+        <div class="tech-pill">📊 TF-IDF</div>
+        <div class="tech-pill">📐 Naive Bayes</div>
+        <div class="tech-pill">🌐 HTML5 / CSS3</div>
+        <div class="tech-pill">⚡ Vanilla JS</div>
+        <div class="tech-pill">📦 REST API</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>SpamGuard · College Submission Project · Built with Python + Flask + scikit-learn</p>
+    </footer>
+
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
